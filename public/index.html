@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#070807" />
+    <title>FRAME Studio | رفع جودة الفيديو والصور بالذكاء الاصطناعي</title>
+    <meta
+      name="description"
+      content="حمّل FRAME على ويندوز وأندرويد، وأدر اشتراكك. يعالج محرك FRAME AI الخاص الفيديو والصور محليًا على جهازك."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" href="ar700.ttf" as="font" crossorigin />
+    <link rel="stylesheet" href="font.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="motion.js"></script>
+    <script defer src="account.js"></script>
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <defs>
+        <symbol id="down" viewBox="0 0 24 24">
+          <path d="M12 3v13m-5-5 5 5 5-5M3 16v4h18v-4" />
+        </symbol>
+        <symbol id="user" viewBox="0 0 24 24">
+          <circle cx="12" cy="7" r="4" />
+          <path d="M4 21v-2a8 6 0 0 1 16 0v2" />
+        </symbol>
+        <symbol id="devices" viewBox="0 0 24 24">
+          <path
+            d="M11 17H3a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 3 3h15a1.5 1.5 0 0 1 1.5 1.5V6M9 17v4m-3 0h5"
+          />
+          <rect x="14" y="9" width="8.5" height="12.5" rx="1.7" />
+          <path d="M18 19h.5" />
+        </symbol>
+        <symbol id="win" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"
+          />
+        </symbol>
+        <symbol id="android" viewBox="0 0 24 24">
+          <path d="M2 18a10 10 0 0 1 20 0zM7 9 4 4m13 5 3-5" />
+          <path stroke-width="2.5" d="M8 14h.01M16 14h.01" />
+        </symbol>
+      </defs>
+    </svg>
+    <div id="reading" aria-hidden="true"></div>
+    <header class="wrap">
+      <a class="brand ts-title" href="#top"><i></i>FRAME</a>
+      <button data-account class="login">
+        <svg><use href="#user" /></svg><span id="loginText">تسجيل الدخول</span>
+      </button>
+      <button
+        id="menu"
+        aria-label="قائمة الموقع"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 8h18" />
+          <path d="M3 16h18" />
+        </svg>
+      </button>
+      <nav id="nav" aria-label="أقسام الموقع">
+        <a href="#image">قبل وبعد</a>
+        <a href="#quality">الفيديو والصور</a>
+        <a href="#frames">توليد الإطارات</a>
+        <a href="#download">التنزيل</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="hero wrap" aria-labelledby="headline">
+        <div class="intro">
+          <h1 id="headline">ارفع جودة<br /><em>الفيديو والصور.</em></h1>
+          <p>
+            خفّف التشويش وأظهر التفاصيل مع <bdi>FRAME AI</bdi>، محرك ذكاء اصطناعي
+            خاص بالتطبيق يعمل على جهازك. ارفع دقة الفيديو حتى
+            <bdi>4K</bdi> وضاعف أبعاد صورك.
+          </p>
+        </div>
+        <figure id="image" aria-labelledby="comparisonHint">
+          <div id="viewport" class="comparison" dir="ltr">
+            <img
+              id="scenePic"
+              src="scene.png"
+              width="1254"
+              height="1254"
+              fetchpriority="high"
+              alt="بعد التحسين، النسخة الأعلى وضوحًا على اليمين"
+              draggable="false"
+            />
+            <img
+              id="beforePic"
+              src="before.png"
+              width="1254"
+              height="1254"
+              fetchpriority="high"
+              alt="قبل التحسين، النسخة الأقل دقة على اليسار"
+              draggable="false"
+            />
+            <div class="side left" dir="rtl">قبل</div>
+            <div class="side right" dir="rtl">بعد</div>
+            <i class="seam" aria-hidden="true"
+              ><span
+                ><svg viewBox="0 0 24 24">
+                  <path d="m8.5 6-6 6 6 6M15.5 6l6 6-6 6" /></svg></span
+            ></i>
+            <input
+              id="wipe"
+              type="range"
+              dir="ltr"
+              min="0"
+              max="100"
+              value="32"
+              aria-label="موضع الفاصل بين النسخة الأصلية يسارًا والنسخة المحسّنة يمينًا"
+              aria-describedby="comparisonHint"
+            />
+          </div>
+          <figcaption>
+            <span id="comparisonHint"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 3v18M8 12H2m4-4-4 4 4 4m10-4h6m-4-4 4 4-4 4"
+                /></svg
+              >اسحب للمقارنة</span
+            >
+            <span>مثال توضيحي</span>
+          </figcaption>
+        </figure>
+        <div class="hero-links">
+          <div class="actions">
+            <a class="btn primary" href="#download"
+              ><svg><use href="#down" /></svg>حمّل التطبيق</a
+            >
+            <button class="btn outline" data-account>تفعيل الاشتراك</button>
+          </div>
+          <div class="terms">
+            أول تصدير مجانًا داخل التطبيق <span>·</span> ويندوز وأندرويد
+          </div>
+        </div>
+        <a class="explore" href="#quality">اكتشف المزايا<i></i></a>
+      </section>
+      <section
+        class="wrap capabilities"
+        id="quality"
+        aria-label="مزايا تحسين الصور والفيديو"
+      >
+        <article class="feature">
+          <div>
+            <h2>فيديو أوضح.</h2>
+            <p>
+              خفّف التشويش في اللقطات المضغوطة، وعدّل قوة التحسين مع نموذج
+              <bdi>Pristine</bdi>. تقدر تحافظ على ألوان المقطع وتصدره بدقة تصل
+              إلى <bdi>4K</bdi> بحسب إمكانات جهازك.
+            </p>
+          </div>
+          <div class="readout" dir="ltr" aria-hidden="true">4K<i></i></div>
+        </article>
+        <article class="feature" id="photos">
+          <div>
+            <h2>تفاصيل أدق لصورك.</h2>
+            <p>
+              اختر صورة <bdi>JPG</bdi> أو <bdi>PNG</bdi> في التطبيق. يحسّنها
+              نموذج الفيديو نفسه ويضاعف أبعادها. تقدر تقارن النتيجة بالأصل
+              وتحفظها بصيغة <bdi>PNG</bdi> بدون فلاتر ألوان.
+            </p>
+          </div>
+          <div class="readout" dir="ltr" aria-hidden="true">2×<i></i></div>
+        </article>
+        <article class="feature" id="frames">
+          <div>
+            <h2>حركة أكثر سلاسة.</h2>
+            <p>
+              يولّد المحرك إطارات بين لقطات الفيديو لعرض الحركة السريعة بسلاسة
+              تصل إلى 120 إطارًا في الثانية، حسب المقطع والجهاز.
+            </p>
+          </div>
+          <div class="readout" dir="ltr" aria-hidden="true">
+            120<small>fps</small><i></i>
+          </div>
+        </article>
+      </section>
+      <section class="sound wrap" id="sound" aria-labelledby="spatialTitle">
+        <div class="copy">
+          <h2 id="spatialTitle">الصوت المكاني <bdi>360°</bdi></h2>
+          <p>
+            خلّ صوت الفيديو يمرّ من يمينك، يدور خلفك ويرجع من يسارك. في التطبيق
+            تقدر تثبّته في جهة واحدة أو تتحكّم بسرعة الدوران واتجاهه. اسمع الفرق
+            بسماعات الرأس.
+          </p>
+        </div>
+        <div
+          class="spatial"
+          id="spatialMap"
+          dir="ltr"
+          role="img"
+          aria-label="منظر علوي لمستمع يرتدي سماعات رأس، يدور مصدر الصوت حوله من الأمام إلى اليمين ثم الخلف واليسار."
+        >
+          <span class="north" data-bearing="0" dir="rtl">أمامك</span>
+          <span class="east lit" data-bearing="1" dir="rtl">يمينك</span>
+          <span class="south" data-bearing="2" dir="rtl">خلفك</span>
+          <span class="west" data-bearing="3" dir="rtl">يسارك</span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="sound-map"
+            viewBox="0 0 440 440"
+            width="440"
+            height="440"
+            fill="none"
+            stroke="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <radialGradient id="sound-field">
+                <stop stop-color="#253029" stop-opacity=".72" />
+                <stop offset=".62" stop-color="#15201c" stop-opacity=".55" />
+                <stop offset="1" stop-color="#121c19" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="sound-skull" cx=".42" cy=".19" r=".84">
+                <stop stop-color="#737d7f" />
+                <stop offset=".32" stop-color="#484f50" />
+                <stop offset=".7" stop-color="#242829" />
+                <stop offset=".96" stop-color="#0e1011" />
+                <stop offset="1" stop-color="#282e30" />
+              </radialGradient>
+              <linearGradient id="sound-jacket" x1="0" x2="0" y1="0" y2="1">
+                <stop stop-color="#303638" />
+                <stop offset=".24" stop-color="#404648" />
+                <stop offset=".7" stop-color="#171a1b" />
+                <stop offset="1" stop-color="#090a0b" />
+              </linearGradient>
+              <linearGradient id="sound-face" x2="1" y2=".08">
+                <stop stop-color="#151a1c" />
+                <stop offset=".34" stop-color="#697477" />
+                <stop offset=".47" stop-color="#bac4c4" />
+                <stop offset=".65" stop-color="#4b5252" />
+                <stop offset="1" stop-color="#0a0b0d" />
+              </linearGradient>
+              <linearGradient id="sound-metal" x2="0" y2="1">
+                <stop stop-color="#515755" />
+                <stop offset=".09" stop-color="#c5cbca" />
+                <stop offset=".18" stop-color="#646966" />
+                <stop offset=".39" stop-color="#262b2c" />
+                <stop offset=".73" stop-color="#121516" />
+                <stop offset=".93" stop-color="#3c4344" />
+                <stop offset="1" stop-color="#111213" />
+              </linearGradient>
+              <linearGradient id="sound-band" x2="0" y2="1">
+                <stop stop-color="#303536" />
+                <stop offset=".055" stop-color="#8b9090" />
+                <stop offset=".12" stop-color="#555957" />
+                <stop offset=".46" stop-color="#232729" />
+                <stop offset=".92" stop-color="#0c0e10" />
+                <stop offset="1" stop-color="#484b4d" />
+              </linearGradient>
+              <linearGradient id="sound-trace" x1="0" x2="1" y1="0" y2="0">
+                <stop stop-color="#bcfc4e" stop-opacity="0" />
+                <stop offset="1" stop-color="#bcfc4e" />
+              </linearGradient>
+              <linearGradient id="sound-beam" x2="0" y2="1">
+                <stop stop-color="#bffe45" stop-opacity=".35" />
+                <stop offset="1" stop-color="#bffe45" stop-opacity="0" />
+              </linearGradient>
+              <radialGradient id="sound-light">
+                <stop stop-color="#dafe7a" stop-opacity=".75" />
+                <stop offset=".45" stop-color="#c1fa4c" stop-opacity=".22" />
+                <stop offset="1" stop-color="#a1db30" stop-opacity="0" />
+              </radialGradient>
+              <g id="sound-tick" stroke="#4b5552" stroke-width="1.4">
+                <path d="M220 20v10" stroke="#89958b" />
+                <path d="M220 25v5" transform="rotate(5 220 220)" />
+                <path d="M220 25v5" transform="rotate(10 220 220)" />
+                <path d="M220 25v5" transform="rotate(15 220 220)" />
+                <path d="M220 25v5" transform="rotate(20 220 220)" />
+                <path d="M220 25v5" transform="rotate(25 220 220)" />
+              </g>
+              <g id="sound-quadrant">
+                <use href="#sound-tick" />
+                <use href="#sound-tick" transform="rotate(30 220 220)" />
+                <use href="#sound-tick" transform="rotate(60 220 220)" />
+              </g>
+              <g id="sound-cup">
+                <rect
+                  x="141"
+                  y="183"
+                  width="29"
+                  height="75"
+                  rx="13"
+                  fill="url(#sound-band)"
+                  stroke="#0d1010"
+                  stroke-width="2"
+                />
+                <rect
+                  x="127"
+                  y="185"
+                  width="19"
+                  height="71"
+                  rx="9"
+                  fill="url(#sound-metal)"
+                  stroke="#191c1e"
+                  stroke-width="2"
+                />
+                <rect
+                  x="125"
+                  y="201"
+                  width="5"
+                  height="39"
+                  rx="2.5"
+                  fill="#161913"
+                  stroke="#555e58"
+                />
+                <path
+                  d="M135 195v51"
+                  stroke="#c0fc50"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <path d="M142 191v59" stroke="#161c1b" stroke-width="2" />
+                <path
+                  d="M118 213v15"
+                  stroke="#a1c459"
+                  stroke-linecap="round"
+                  stroke-width="2"
+                />
+              </g>
+            </defs>
+            <circle cx="220" cy="220" r="211" fill="url(#sound-field)" />
+            <g fill="none" stroke="#303831" stroke-width="1">
+              <path d="M220 49v342M49 220h342" stroke-dasharray="3 6" />
+              <circle cx="220" cy="220" r="116" />
+              <circle cx="220" cy="220" r="144" stroke-dasharray="2 6" />
+              <circle
+                cx="220"
+                cy="220"
+                r="173"
+                stroke="#52604f"
+                stroke-width="1.5"
+              />
+            </g>
+            <use href="#sound-quadrant" />
+            <use href="#sound-quadrant" transform="rotate(90 220 220)" />
+            <use href="#sound-quadrant" transform="rotate(180 220 220)" />
+            <use href="#sound-quadrant" transform="rotate(270 220 220)" />
+            <g fill="#0e1311" stroke="#a1b09d" stroke-width="2">
+              <circle cx="220" cy="47" r="4" />
+              <circle cx="393" cy="220" r="4" />
+              <circle cx="220" cy="393" r="4" />
+              <circle cx="47" cy="220" r="4" />
+            </g>
+            <g opacity=".9">
+              <path
+                d="M187 210C150 212 110 217 102 239Q95 262 113 275C139 298 188 311 220 311C252 311 301 298 327 275Q345 262 338 239C330 217 290 212 253 210Z"
+                fill="url(#sound-jacket)"
+                stroke="#414849"
+                stroke-width="1.3"
+              />
+              <path
+                d="M120 221Q135 235 125 283M320 221Q305 235 315 283"
+                stroke="#000"
+                opacity=".53"
+                stroke-width="2"
+              />
+              <path
+                d="M144 257Q151 284 169 294M296 257Q289 284 271 294"
+                stroke="#333939"
+                stroke-width="2"
+              />
+              <ellipse cx="220" cy="245" rx="77" ry="62" fill="#070808" />
+            </g>
+            <path
+              fill="url(#sound-face)"
+              stroke="#495250"
+              stroke-width=".8"
+              d="M166 195Q171 154 204 149L215 133Q220 126 225 133L236 149Q269 154 274 195Z"
+            />
+            <path
+              d="M157 217C157 174 177 144 220 144C263 144 283 174 283 217C283 263 260 303 220 303C180 303 157 263 157 217Z"
+              fill="url(#sound-skull)"
+              stroke="#525b5a"
+              stroke-width="1.2"
+            />
+            <path
+              d="M174 174Q192 147 221 147Q245 147 262 164"
+              fill="none"
+              stroke="#aeb8b7"
+              stroke-width="1.3"
+              opacity=".5"
+            />
+            <path
+              d="M160 212H280V244Q220 260 160 244Z"
+              fill="#020304"
+              opacity=".45"
+            />
+            <use href="#sound-cup" />
+            <use href="#sound-cup" transform="translate(440 0) scale(-1 1)" />
+            <path
+              d="M137 213 Q151 201 172 201H268Q289 201 303 213V229Q285 239 268 239H172Q155 239 137 229Z"
+              fill="url(#sound-metal)"
+              stroke="#060809"
+              stroke-width="2"
+            />
+            <rect
+              x="159"
+              y="200"
+              width="122"
+              height="40"
+              rx="9"
+              fill="url(#sound-band)"
+              stroke="#0b0f10"
+              stroke-width="1.6"
+            />
+            <path
+              d="M168 205H272M168 235H272"
+              stroke="#a1aaa8"
+              stroke-width="1"
+              opacity=".45"
+              stroke-dasharray="1 3"
+            />
+            <path
+              stroke="#ccff7c"
+              stroke-width="3.4"
+              stroke-linecap="butt"
+              d="M209 226l5-12m2 12 5-12m2 12 5-12"
+            />
+            <path fill="#c0fc50" d="M220 108l7 10-7-2-7 2z" />
+            <g id="soundSource" transform="rotate(51 220 220)">
+              <path
+                d="M47 220A173 173 0 0 1 220 47"
+                fill="none"
+                stroke="url(#sound-trace)"
+                stroke-width="3"
+              />
+              <path
+                d="M207 50 167 130Q220 155 273 130L233 50Z"
+                fill="url(#sound-beam)"
+              />
+              <circle cx="220" cy="47" r="48" fill="url(#sound-light)" />
+              <circle
+                cx="220"
+                cy="47"
+                r="22"
+                fill="#c0fc50"
+                stroke="#e0ff9b"
+                stroke-width="1.6"
+              />
+              <g transform="rotate(90 220 47)">
+                <path
+                  d="M209 43H213L220 37V57L213 51H209Z"
+                  fill="#151e0a"
+                  stroke="#151e0a"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M224 42a7 7 0 0 1 0 10M228 38a12 12 0 0 1 0 18"
+                  stroke="#151e0a"
+                  fill="none"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+              </g>
+              <g
+                fill="none"
+                stroke="#c0fc50"
+                stroke-width="2.8"
+                stroke-linecap="round"
+              >
+                <path d="M202 77Q220 88 238 77" />
+                <path d="M194 89Q220 105 246 89" opacity=".68" />
+                <path d="M187 102Q220 122 253 102" opacity=".42" />
+              </g>
+            </g>
+          </svg>
+        </div>
+      </section>
+      <section
+        class="wrap downloads"
+        id="download"
+        aria-labelledby="downloadTitle"
+      >
+        <div>
+          <div class="kicker">تنزيل <bdi>FRAME Studio</bdi></div>
+          <h2 id="downloadTitle">اختر جهازك.</h2>
+          <p>
+            حمّل التطبيق مجانًا واربط جهازك بحسابك. لك تصدير واحد مجاني لصورة أو
+            فيديو عبر المنصتين. بعد الدفع، فعّل اشتراكك بالرمز اللي يرسله لك
+            المالك.
+          </p>
+        </div>
+        <div class="platforms">
+          <a
+            class="platform"
+            href="/get/windows"
+            aria-label="تنزيل FRAME لنظام Windows 10 أو 11 بمعمارية x64، ملف ZIP"
+          >
+            <svg class="os" aria-hidden="true"><use href="#win" /></svg>
+            <strong dir="ltr">Windows</strong>
+            <span class="spec" dir="ltr">10 / 11 · x64</span>
+            <span class="download-action"
+              ><svg aria-hidden="true"><use href="#down" /></svg>تنزيل
+              <bdi>ZIP</bdi></span
+            >
+          </a>
+          <a
+            class="platform"
+            href="/get/android"
+            aria-label="تنزيل FRAME لنظام Android 10 فأحدث، 64 بت، ملف APK"
+          >
+            <svg class="os" aria-hidden="true"><use href="#android" /></svg>
+            <strong dir="ltr">Android</strong>
+            <span class="spec" dir="ltr">10+ · 64-bit</span>
+            <span class="download-action"
+              ><svg aria-hidden="true"><use href="#down" /></svg>تنزيل
+              <bdi>APK</bdi></span
+            >
+          </a>
+          <button
+            class="btn primary activate"
+            type="button"
+            data-account
+            aria-haspopup="dialog"
+            aria-controls="account"
+          >
+            <svg aria-hidden="true"><use href="#devices" /></svg>
+            ربط الجهاز وتفعيل الاشتراك
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M21 12H3m7-7-7 7 7 7" />
+            </svg>
+          </button>
+        </div>
+      </section>
+      <section class="wrap answers" id="faq">
+        <h2>أسئلة شائعة</h2>
+        <div>
+          <details>
+            <summary>وين تتم معالجة الصور والفيديو؟</summary>
+            <div class="answer">
+              <p>
+                داخل تطبيق FRAME على جهازك. يستخدم محركنا نماذج خاصة به بدون
+                خدمات ذكاء اصطناعي خارجية. الموقع للتنزيل وإدارة الحساب
+                والاشتراك. ما ترفع صورك أو فيديوهاتك للموقع.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>كيف أربط الجهاز بحسابي؟</summary>
+            <div class="answer">
+              <p>
+                سجّل الدخول، واختر «إنشاء رمز ربط الجهاز». أدخل الرمز في التطبيق
+                خلال خمس دقائق. كل جهاز يحتاج رمز ربط مستقلًا.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>متى تنتهي الفرصة المجانية؟</summary>
+            <div class="answer">
+              <p>
+                عند اعتماد أول تصدير كامل داخل التطبيق. لا يستهلك التنزيل أو
+                تسجيل الدخول هذه الفرصة. على أندرويد، احفظ النتيجة قبل مغادرة
+                التطبيق.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>كيف أعرف مدة اشتراكي؟</summary>
+            <div class="answer">
+              <p>
+                بعد إدخال رمز الاشتراك يظهر في حسابك تاريخ البداية والنهاية
+                بتوقيت الرياض. يشمل الاشتراك يوم النهاية كاملًا. يحدّد المالك أيضًا
+                آخر يوم لاسترداد الرمز.
+              </p>
+              <button class="plain" data-account>فتح حسابي</button>
+            </div>
+          </details>
+          <details>
+            <summary>هل أحتاج إلى الإنترنت؟</summary>
+            <div class="answer">
+              <p>
+                تحتاج إلى اتصال للدخول وربط الجهاز واعتماد التصدير في بدايته
+                ونهايته. تظل ملفاتك على جهازك، وتتم معالجة الصور والفيديو والصوت
+                داخل التطبيق.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>ما متطلبات أندرويد؟</summary>
+            <div class="answer">
+              <p>
+                صور JPG وPNG بمقاس يصل إلى ٤ ملايين بكسل. فيديو SDR بمعدل ثابت
+                حتى 1080p وعشر دقائق. مضاعفة الإطارات لمصدر حتى 720p و60 إطارًا
+                في الثانية. يعتمد تصدير 4K على مرمّز الجهاز. يدعم الصوت المكاني
+                AAC أحاديًا أو ستيريو بتردد 44.1 أو 48 كيلوهرتز.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand ts-title" href="#top"><i></i>FRAME</a
+      ><span>© FRAME Studio</span
+      ><button class="plain" data-account>حسابي</button>
+    </footer>
+    <dialog id="account" aria-labelledby="title">
+      <button id="close" aria-label="إغلاق">×</button>
+      <h2 id="title">حساب FRAME</h2>
+      <div id="panel"></div>
+      <p id="message" role="status"></p>
+    </dialog>
+  </body>
+</html>
